@@ -1,0 +1,5 @@
+Match exec "uname -s | grep -q Darwin"
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
+Match exec "uname -s | grep -q Linux"
+  IdentityAgent ~/.1password/agent.sock
