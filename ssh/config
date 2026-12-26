@@ -3,3 +3,14 @@ Match exec "uname -s | grep -q Darwin"
 
 Match exec "uname -s | grep -q Linux"
   IdentityAgent ~/.1password/agent.sock
+
+
+Host harbor
+  HostName harbor.home.prioritized.net
+  User derek
+
+Host shipyard
+  HostName shipyard.home.prioritized.net
+  Port 2222
+  User derek
+  ForwardAgent no
