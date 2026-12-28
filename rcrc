@@ -1,2 +1,2 @@
-EXCLUDES="README.md LICENSE install Brewfile"
+EXCLUDES="README.md LICENSE install Brewfile prepare-for-homebox"
 DOTFILES_DIRS="$HOME/dotfiles"

@@ -35,6 +35,12 @@ cool and would become my next favorite thing.
 - `wezterm` - A pretty awesome terminal emulator that replaced Kitty for me
   because I was able to configure it as a `tmux` replacement as well (for local
   development, anyway).
+- `prepare-for-homebox` - A Finder Quick Action that shrinks PDFs and photos
+  before I upload them to [Homebox], my home inventory app. It takes folders,
+  too. `install_macos` sets it up, or run `prepare-for-homebox/setup` after
+  changing it.
+
+[Homebox]: https://homebox.software
 
 ### Experiments
 

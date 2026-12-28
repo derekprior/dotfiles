@@ -43,6 +43,10 @@ install_dotfiles(){
   all_done
 }
 
+install_homebox_action() {
+  ./prepare-for-homebox/setup && all_done
+}
+
 install_gh_extensions() {
   output "Conditionally installing gh extensions..."
 
@@ -83,6 +87,7 @@ install_xcode_select
 brew_bundle
 
 install_dotfiles
+install_homebox_action
 install_gh_extensions
 
 teardown

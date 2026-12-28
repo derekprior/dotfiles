@@ -1,0 +1,39 @@
+#!/bin/sh
+# Installs "Prepare for Homebox", a Finder Quick Action that shrinks PDFs and photos.
+# Run it again after changing anything in this folder.
+set -eu
+cd "$(dirname "$0")"
+
+ok() { echo "  ✓ $1"; }
+fail() {
+  echo "  ✗ $1" >&2
+  shift
+  [ $# -eq 0 ] || printf '    %s\n' "$@" >&2
+  exit 1
+}
+
+action="Prepare for Homebox.workflow"
+services="$HOME/Library/Services"
+temp=$(mktemp -d)
+trap 'rm -rf "$temp"' EXIT
+
+echo "Setting up Prepare for Homebox"
+echo
+
+xcrun --find swiftc >/dev/null 2>&1 ||
+  fail "This Mac has no Swift compiler" "Run xcode-select --install, then run this again."
+
+cp -R "$action" "$temp/"
+xcrun swiftc -O prepare-for-homebox.swift -o "$temp/$action/Contents/prepare-for-homebox" ||
+  fail "Couldn't build prepare-for-homebox.swift. The error is above."
+ok "Built prepare-for-homebox"
+
+mkdir -p "$services"
+rm -rf "${services:?}/$action"
+mv "$temp/$action" "$services/"
+/System/Library/CoreServices/pbs -update
+ok "Installed in $services"
+
+echo
+echo "In Finder, select PDFs, photos or folders, right-click, and choose Quick Actions > Prepare for Homebox."
+echo "If it isn't there, choose Quick Actions > Customize and turn it on."
