@@ -4,6 +4,10 @@ This is a collection of dotfiles that I use to configure my shell and other
 command-line tools. I use [rcm] to manage installation, which I should probably
 take advantage of a bit more for host or tag-specific configuration.
 
+Run `./install`. On macOS and in Codespaces it installs the tools and links the
+dotfiles. On other Linux machines it only links them, so install the tools and
+`rcm` first.
+
 [rcm]: https://github.com/thoughtbot/rcm
 
 ## What's in here?

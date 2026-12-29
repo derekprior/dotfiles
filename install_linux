@@ -1,0 +1,8 @@
+#! /bin/bash
+# Links the dotfiles on a Linux machine that already has the tools, including rcm.
+
+set -e
+
+echo "Installing dotfiles..."
+RCRC=./rcrc rcup -t linux
+echo "✅"

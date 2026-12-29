@@ -2,6 +2,8 @@
 
 if [[ -n "$CODESPACES" ]]; then
   ./install_codespaces
+elif [[ "$(uname -s)" == "Linux" ]]; then
+  ./install_linux
 else
   ./install_macos
 fi
