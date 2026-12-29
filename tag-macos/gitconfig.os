@@ -11,3 +11,6 @@
   diffFilter = delta --color-only
 [merge]
   conflictstyle = diff3
+[credential "https://ghe.io"]
+  helper =
+  helper = !/opt/homebrew/bin/gh auth git-credential
