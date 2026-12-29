@@ -14,3 +14,7 @@ Host shipyard
   Port 2222
   User root
   ForwardAgent no
+
+Host ha homeassistant
+  HostName homeassistant.local
+  User hassio
